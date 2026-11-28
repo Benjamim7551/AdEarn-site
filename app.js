@@ -46,3 +46,59 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     }
   });
 });
+
+
+// Account screens — front-end prototype only; no credentials are transmitted or stored.
+const authForms = {
+  login: document.getElementById('login-form'),
+  register: document.getElementById('register-form'),
+  reset: document.getElementById('reset-form')
+};
+function setAuthTab(tab) {
+  if (!authForms[tab]) return;
+  Object.entries(authForms).forEach(([name, form]) => {
+    form.hidden = name !== tab;
+    form.classList.toggle('auth-form-active', name === tab);
+  });
+  document.querySelectorAll('[data-auth-tab]').forEach(button => {
+    const active = button.dataset.authTab === tab;
+    if (button.classList.contains('auth-tab')) {
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', String(active));
+    }
+  });
+  const feedback = document.getElementById('auth-feedback');
+  feedback.textContent = 'Prévia visual: o cadastro e o login online ainda não estão conectados ao servidor. Não envie dados reais.';
+  feedback.classList.remove('success');
+}
+document.addEventListener('click', event => {
+  const tabButton = event.target.closest('[data-auth-tab]');
+  if (tabButton) setAuthTab(tabButton.dataset.authTab);
+  const toggle = event.target.closest('[data-toggle-password]');
+  if (toggle) {
+    const input = document.getElementById(toggle.dataset.togglePassword);
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    toggle.textContent = reveal ? 'Ocultar' : 'Mostrar';
+    toggle.setAttribute('aria-label', reveal ? 'Ocultar senha' : 'Mostrar senha');
+  }
+});
+Object.entries(authForms).forEach(([kind, form]) => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const feedback = document.getElementById('auth-feedback');
+    if (!form.reportValidity()) return;
+    if (kind === 'register' && document.getElementById('register-password').value !== document.getElementById('register-confirm').value) {
+      feedback.textContent = 'As senhas não coincidem. Confira os campos e tente novamente.';
+      feedback.classList.remove('success');
+      return;
+    }
+    feedback.textContent = kind === 'login'
+      ? 'O visual de login está pronto, mas a autenticação ainda não foi conectada. Nenhum dado foi enviado ou salvo.'
+      : kind === 'register'
+      ? 'A tela de cadastro está pronta. A criação de contas só será ativada depois da implementação e dos testes do servidor seguro. Nenhum dado foi enviado ou salvo.'
+      : 'A recuperação de senha será ativada junto com o sistema de contas. Nenhum e-mail foi enviado.';
+    feedback.classList.remove('success');
+  });
+});
+setAuthTab('login');
