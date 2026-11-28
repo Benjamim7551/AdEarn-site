@@ -1,0 +1,35 @@
+name: Build AdEarn Windows installer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Build Windows installer
+        run: npm run dist
+      - name: Publish latest installer
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-latest
+          name: AdEarn para Windows
+          body: Instalador do aplicativo AdEarn para Windows 10/11 (64 bits).
+          prerelease: false
+          make_latest: true
+          files: dist/AdEarn-Setup.exe
+          overwrite_files: true
