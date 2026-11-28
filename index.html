@@ -1,44 +1,54 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AdEarn — aplicativo em desenvolvimento para explorar ofertas e recompensas digitais.">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>AdEarn — Em desenvolvimento</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090e1c;--text:#f4f6ff;--muted:#aab4cc;--cyan:#54d7e8}
-    *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#25204b 0,transparent 42%),radial-gradient(ellipse at 90% 25%,#123342 0,transparent 36%),var(--bg);color:var(--text);min-height:100vh}
-    .wrap{width:min(1040px,calc(100% - 40px));margin:auto}.nav{height:84px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:23px;letter-spacing:.3px}.brand span{color:var(--cyan)}.badge{border:1px solid #4b4778;border-radius:999px;padding:8px 13px;color:#d6ceff;font-size:12px}
-    main{padding:78px 0 58px}.hero{max-width:760px}.eyebrow{color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.02;margin:18px 0;background:linear-gradient(100deg,#fff,#c9c1ff 55%,#8ce9f0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:18px;line-height:1.7;color:var(--muted);max-width:690px}
-    .notice{margin-top:34px;padding:22px 24px;background:#171d32;border:1px solid #343d5d;border-radius:18px;max-width:760px}.notice strong{display:block;margin-bottom:8px;color:#fff}.notice p{font-size:14px;margin:0;line-height:1.7;color:#c2cbe0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}.card{padding:23px;background:linear-gradient(145deg,#151f35,#101729);border:1px solid #293653;border-radius:17px}.card h2{font-size:17px;margin:0 0 10px}.card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
-    footer{border-top:1px solid #273149;padding:25px 0 38px;color:#8490aa;font-size:12px;line-height:1.9}a{color:#9be8f0}
-    @media(max-width:700px){main{padding:50px 0}.grid{grid-template-columns:1fr}.nav{height:70px}.badge{font-size:10px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="AdEarn — portal em desenvolvimento.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AdEarn — Portal</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1c;--panel:#121a2d;--panel2:#18233b;--line:#293653;--text:#f4f6ff;--muted:#9eabc5;--cyan:#58d9e8;--purple:#9c86ff;--green:#66d6a4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#25204b 0,transparent 40%),radial-gradient(ellipse at 90% 15%,#123342 0,transparent 34%),var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);min-height:100vh}
+button{font:inherit;cursor:pointer}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.top{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26314a}.brand{font-size:24px;font-weight:850;letter-spacing:.2px}.brand span{color:var(--cyan)}.tag{font-size:11px;letter-spacing:1px;color:#cfc7ff;border:1px solid #51477b;border-radius:30px;padding:8px 12px}
+.view{display:none}.view.active{display:block}.hero{padding:78px 0 48px;max-width:780px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(43px,7vw,76px);line-height:1.02;margin:17px 0;background:linear-gradient(100deg,#fff,#c9c1ff 55%,#8ce9f0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:680px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:750}.primary{background:linear-gradient(100deg,#6a5be7,#38bfd0);color:white}.secondary{background:#1b2740;color:#e8edff;border:1px solid #354461}.notice{padding:20px 22px;border:1px solid #665a34;background:#292417;border-radius:15px;color:#e8ddb9;line-height:1.65;font-size:13px;margin:14px 0 35px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 65px}.card,.panel{background:linear-gradient(145deg,#151f35,#101729);border:1px solid var(--line);border-radius:17px;padding:22px}.card h3{margin:0 0 9px}.card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.app-shell{display:grid;grid-template-columns:225px 1fr;gap:20px;padding:28px 0 60px}.side{background:#10182a;border:1px solid var(--line);border-radius:18px;padding:18px;height:max-content}.side-label{font-size:11px;color:#7786a5;letter-spacing:1.4px;margin:4px 10px 15px}.navbtn{display:block;width:100%;text-align:left;padding:12px 13px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#bdc8df}.navbtn.active,.navbtn:hover{background:#202d49;color:#fff}.content h1{font-size:28px;margin:4px 0 7px}.sub{color:var(--muted);margin:0 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}.stat{background:#131e33;border:1px solid var(--line);padding:19px;border-radius:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.placeholder{border:1px dashed #485777;border-radius:15px;padding:30px;text-align:center;color:var(--muted);line-height:1.7}.placeholder b{color:#fff;display:block;margin-bottom:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.pill{font-size:11px;color:#f0d99b;background:#40351e;border:1px solid #68552b;padding:6px 9px;border-radius:30px}.back{color:#a8eaf0;background:none;border:0;padding:8px 0;margin:18px 0}.foot{border-top:1px solid #273149;padding:25px 0 38px;color:#8490aa;font-size:12px;line-height:1.9}.foot a{color:#9be8f0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.app-shell{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.side-label{grid-column:1/-1}.stats{grid-template-columns:1fr}.hero{padding:54px 0 32px}.top{height:68px}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav"><div class="brand">Ad<span>Earn</span></div><div class="badge">PROJETO EM DESENVOLVIMENTO</div></header>
-    <main>
-      <section class="hero">
-        <div class="eyebrow">Uma nova experiência digital</div>
-        <h1>Conheça o AdEarn.</h1>
-        <p>Estamos desenvolvendo uma aplicação para reunir campanhas, ofertas e experiências digitais em uma interface simples. Esta página apresenta o projeto enquanto os recursos são construídos e avaliados.</p>
-      </section>
-      <section class="notice">
-        <strong>Importante — versão de testes</strong>
-        <p>O AdEarn ainda não oferece anúncios remunerados ativos, ganhos garantidos ou saques reais. Nenhuma recompensa deve ser considerada disponível até que integrações, regras, segurança e pagamentos sejam aprovados e estejam funcionando. Não envie CPF, dados bancários, senhas ou informações de pagamento nesta versão.</p>
-      </section>
-      <section class="grid">
-        <article class="card"><h2>Experiência simples</h2><p>Uma interface escura e organizada, com foco em navegação clara e facilidade de uso.</p></article>
-        <article class="card"><h2>Transparência</h2><p>As funcionalidades em teste serão identificadas. Simulações não representam visualizações ou receita reais.</p></article>
-        <article class="card"><h2>Segurança primeiro</h2><p>Esta página pública não possui cadastro, formulário de pagamento, carteira ou campo para inserir chaves Pix.</p></article>
-      </section>
-    </main>
-    <footer>© 2026 AdEarn. Projeto independente em desenvolvimento.<br>Esta página é informativa e não constitui promessa de renda, oferta financeira ou garantia de pagamento.<br><a href="privacidade.html">Aviso de privacidade</a></footer>
-  </div>
+<div class="wrap">
+<header class="top"><div class="brand">Ad<span>Earn</span></div><div class="tag">PORTAL EM DESENVOLVIMENTO</div></header>
+<main>
+<section id="landing" class="view active">
+<div class="hero"><div class="eyebrow">Uma nova experiência digital</div><h1>Seu espaço AdEarn.</h1><p>Estamos transformando o aplicativo em uma experiência acessível pelo navegador. A interface está sendo construída para funcionar em computadores e celulares, sem precisar instalar um executável.</p><div class="actions"><button class="btn primary" onclick="show('preview')">Conhecer a prévia</button><button class="btn secondary" onclick="show('access')">Acesso à conta</button></div></div>
+<div class="notice"><b>Versão de desenvolvimento:</b> cadastro, login, anúncios remunerados, saldo e saques reais ainda não estão ativos. Não digite sua senha verdadeira nem envie CPF, chave Pix ou dados bancários nesta prévia. Nenhum valor demonstrado é dinheiro ou promessa de pagamento.</div>
+<div class="grid"><article class="card"><h3>🎬 Campanhas e ofertas</h3><p>Área preparada para apresentar campanhas aprovadas e ofertas disponíveis quando a integração estiver pronta.</p></article><article class="card"><h3>💰 Carteira e histórico</h3><p>Estrutura visual para acompanhar valores confirmados, pendentes e histórico, sem inventar ganhos.</p></article><article class="card"><h3>🔐 Segurança</h3><p>O acesso real só será liberado depois da autenticação no servidor e dos controles de segurança.</p></article></div>
+</section>
+<section id="access" class="view">
+<button class="back" onclick="show('landing')">← Voltar</button><div class="panel" style="max-width:560px;margin:35px auto"><div class="eyebrow">Área do usuário</div><h1>Entrar no AdEarn</h1><p class="sub">A autenticação online ainda está sendo implementada.</p><div class="notice">Não informe sua senha aqui. Este formulário é apenas uma indicação visual e ainda não envia nem armazena dados.</div><div class="placeholder"><b>Login e cadastro indisponíveis nesta etapa</b>Estamos conectando o portal a um backend seguro, com contas online e recuperação de acesso. Volte em outra atualização.</div></div>
+</section>
+<section id="preview" class="view">
+<button class="back" onclick="show('landing')">← Voltar</button>
+<div class="app-shell">
+<aside class="side"><div class="side-label">MENU DO AD EARN</div><button class="navbtn active" data-page="overview" onclick="page('overview',this)">⌂ Visão geral</button><button class="navbtn" data-page="ads" onclick="page('ads',this)">▶ Campanhas</button><button class="navbtn" data-page="wallet" onclick="page('wallet',this)">◈ Carteira</button><button class="navbtn" data-page="history" onclick="page('history',this)">▤ Histórico</button><button class="navbtn" data-page="settings" onclick="page('settings',this)">⚙ Configurações</button></aside>
+<div class="content"><div class="row"><div><div class="eyebrow">Prévia da interface</div><h1 id="pageTitle">Visão geral</h1><p class="sub">Demonstração visual — sem conta conectada.</p></div><span class="pill">MODO DE PRÉVIA</span></div><div class="stats"><div class="stat"><small>Saldo disponível</small><strong>—</strong></div><div class="stat"><small>Campanhas concluídas</small><strong>—</strong></div><div class="stat"><small>Próximo saque</small><strong>—</strong></div></div><div class="panel"><div id="pageBody" class="placeholder"><b>Bem-vindo à prévia do AdEarn</b>O painel real será carregado somente depois do login seguro. Nenhum saldo, anúncio ou usuário fictício está sendo contado como dado real.</div></div></div>
+</div>
+</section>
+</main>
+<footer class="foot">© 2026 AdEarn — projeto independente em desenvolvimento.<br>Esta prévia não oferece ganhos, anúncios remunerados ou pagamentos reais.<br><a href="privacidade.html">Aviso de privacidade</a></footer>
+</div>
+<script>
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+const pages={
+overview:['Visão geral','<b>Bem-vindo à prévia do AdEarn</b>O painel real será carregado somente depois do login seguro. Nenhum saldo, anúncio ou usuário fictício está sendo contado como dado real.'],
+ads:['Campanhas','<b>Campanhas ainda não disponíveis</b>Esta área receberá campanhas de provedores autorizados. Não há vídeos publicitários reais nem recompensas ativas.'],
+wallet:['Carteira','<b>Carteira desativada</b>Não existe saldo financeiro real nesta versão. Chaves Pix e dados bancários não devem ser enviados.'],
+history:['Histórico','<b>Nenhuma movimentação real</b>O histórico será preenchido apenas por eventos confirmados pelo servidor.'],
+settings:['Configurações','<b>Configurações da conta</b>As opções de perfil e segurança serão liberadas após a implementação do login online.']
+};
+function page(key,button){document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));button.classList.add('active');document.getElementById('pageTitle').textContent=pages[key][0];document.getElementById('pageBody').innerHTML=pages[key][1]}
+</script>
 </body>
 </html>
