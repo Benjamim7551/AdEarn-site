@@ -1,4 +1,6 @@
 const API = '';
+const desktopMode = new URLSearchParams(location.search).get('desktop') === '1';
+if (desktopMode) { document.body.classList.add('desktop-mode'); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='access')); }
 const views = [...document.querySelectorAll('.view')];
 const authForms = {login:document.getElementById('login-form'),register:document.getElementById('register-form'),reset:document.getElementById('reset-form')};
 const feedback = document.getElementById('auth-feedback');
@@ -43,3 +45,5 @@ Object.entries(authForms).forEach(([kind,form])=>form.addEventListener('submit',
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{const target=document.querySelector(link.getAttribute('href'));if(target&&document.getElementById('home').classList.contains('active')){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}}));
 (async()=>{if(!getToken())return;try{const data=await api('/api/me',null,'GET');enterDashboard(data.user)}catch{sessionStorage.removeItem('adearn_session')}})();
 setAuthTab('login');
+
+if (desktopMode) { document.title='AdEarn — Entrar'; window.addEventListener('DOMContentLoaded',()=>{document.getElementById('login-email')?.focus()}); }
