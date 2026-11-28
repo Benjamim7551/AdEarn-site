@@ -1,3 +1,9 @@
+document.addEventListener('click', event => {
+ const showButton = event.target.closest('[data-show]');
+ if (showButton) { show(showButton.dataset.show); return; }
+ const pageButton = event.target.closest('[data-page]');
+ if (pageButton) { page(pageButton.dataset.page, pageButton); }
+});
 document.querySelector('[data-show="preview"]').addEventListener('click',()=>show('preview'));
 document.querySelector('[data-show="access"]').addEventListener('click',()=>show('access'));
 
