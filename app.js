@@ -1,18 +1,45 @@
+const views = [...document.querySelectorAll('.view')];
+function showView(id) {
+  views.forEach(view => view.classList.toggle('active', view.id === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'preview') setPage('overview');
+}
 document.addEventListener('click', event => {
- const showButton = event.target.closest('[data-show]');
- if (showButton) { show(showButton.dataset.show); return; }
- const pageButton = event.target.closest('[data-page]');
- if (pageButton) { page(pageButton.dataset.page, pageButton); }
+  const viewButton = event.target.closest('[data-view]');
+  if (viewButton) {
+    event.preventDefault();
+    showView(viewButton.dataset.view);
+    return;
+  }
+  const pageButton = event.target.closest('[data-page]');
+  if (pageButton) setPage(pageButton.dataset.page);
 });
-document.querySelector('[data-show="preview"]').addEventListener('click',()=>show('preview'));
-document.querySelector('[data-show="access"]').addEventListener('click',()=>show('access'));
-
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-const pages={
-overview:['Visão geral','<b>Bem-vindo à prévia do AdEarn</b>O painel real será carregado somente depois do login seguro. Nenhum saldo, anúncio ou usuário fictício está sendo contado como dado real.'],
-ads:['Campanhas','<b>Campanhas ainda não disponíveis</b>Esta área receberá campanhas de provedores autorizados. Não há vídeos publicitários reais nem recompensas ativas.'],
-wallet:['Carteira','<b>Carteira desativada</b>Não existe saldo financeiro real nesta versão. Chaves Pix e dados bancários não devem ser enviados.'],
-history:['Histórico','<b>Nenhuma movimentação real</b>O histórico será preenchido apenas por eventos confirmados pelo servidor.'],
-settings:['Configurações','<b>Configurações da conta</b>As opções de perfil e segurança serão liberadas após a implementação do login online.']
+const content = {
+  overview: ['Visão geral', 'Bem-vindo ao AdEarn', 'Este painel mostra como a plataforma poderá ser organizada. O login e os dados da conta ainda não estão disponíveis.', 'Estamos preparando sua experiência.'],
+  campaigns: ['Campanhas', 'Campanhas em preparação', 'Esta área será usada para apresentar campanhas de parceiros autorizados. Nenhum anúncio está ativo nesta versão.', 'As integrações serão anunciadas quando estiverem verificadas.'],
+  wallet: ['Carteira', 'Carteira indisponível', 'Não existe saldo financeiro nesta demonstração. Não envie chave Pix, CPF ou dados bancários.', 'A carteira só será ativada com backend seguro e pagamentos verificados.'],
+  history: ['Histórico', 'Sem movimentações', 'Não há transações reais nesta versão. O histórico futuro deverá mostrar apenas eventos confirmados pelo servidor.', 'Nenhuma movimentação foi registrada.'],
+  settings: ['Configurações', 'Configurações da conta', 'As opções de perfil, senha e segurança serão liberadas após a implementação do sistema de contas.', 'A conta ainda não está conectada.']
 };
-function page(key,button){document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));button.classList.add('active');document.getElementById('pageTitle').textContent=pages[key][0];document.getElementById('pageBody').innerHTML=pages[key][1]}
+function setPage(key) {
+  const item = content[key];
+  if (!item) return;
+  document.querySelectorAll('.nav-item').forEach(button => {
+    const active = button.dataset.page === key;
+    button.classList.toggle('selected', active);
+    button.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+  document.getElementById('dash-title').textContent = item[0];
+  document.getElementById('panel-title').textContent = item[1];
+  document.getElementById('panel-text').textContent = item[2];
+  document.getElementById('panel-foot').textContent = item[3];
+}
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target && document.getElementById('home').classList.contains('active')) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
