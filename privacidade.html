@@ -4,22 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; script-src 'none'; object-src 'none'; connect-src 'none'; img-src 'none'">
-<title>Privacidade — AdEarn</title>
-<link rel="stylesheet" href="privacy.css">
+<title>Privacidade — AdEarn</title><link rel="stylesheet" href="privacy.css">
 </head>
 <body><main class="wrap">
 <p><a href="index.html">← Voltar ao AdEarn</a></p>
-<h1>Aviso de privacidade</h1>
-<p><strong>Última atualização: 27 de novembro de 2026</strong></p>
-<div class="box"><strong>Resumo:</strong> esta página pública é apenas informativa. Ela não tem cadastro, formulário, carteira, sistema de saque ou campo para coletar chaves Pix. Não digite nem envie dados financeiros por esta página.</div>
-<h2>Dados financeiros e chaves Pix</h2>
-<p>O site público do AdEarn não solicita, recebe nem armazena chaves Pix, CPF, dados bancários, senhas ou documentos. Não envie esses dados por mensagens, formulários improvisados ou canais não verificados.</p>
-<h2>Dados de navegação</h2>
-<p>O site é hospedado por um provedor de hospedagem. Esse provedor pode processar registros técnicos de acesso, como endereço IP, horário e informações do navegador, conforme suas próprias políticas e configurações. O AdEarn não controla todos os registros internos da hospedagem.</p>
-<h2>Serviços externos</h2>
-<p>Esta página não carrega scripts de publicidade, rastreadores ou formulários de terceiros. Se futuras versões adicionarem serviços externos, este aviso deverá ser atualizado antes da coleta de qualquer dado.</p>
+<h1>Aviso de privacidade</h1><p><strong>Última atualização: 28 de novembro de 2026</strong></p>
+<div class="box"><strong>Resumo:</strong> o AdEarn permite criar uma conta básica com nome de usuário, e-mail e senha. Campanhas remuneradas, carteira, chave Pix e saques ainda não estão ativos. Não envie CPF, documentos ou dados bancários.</div>
+<h2>Dados tratados</h2>
+<p>Quando você cria uma conta, o sistema recebe nome de usuário, endereço de e-mail e senha. A senha é transformada no servidor em um hash criptográfico PBKDF2 com salt individual; a senha original não é armazenada. O banco de dados guarda também identificador da conta e data de criação.</p>
+<h2>Sessões e segurança</h2>
+<p>Após o login, o navegador mantém um token de sessão no armazenamento da sessão (sessionStorage). O servidor guarda somente o hash desse token e sua validade, de até 14 dias. O sistema usa limites de tentativas de login e cadastro; para isso, registra contadores associados a identificadores derivados do endereço IP em janelas de dez minutos, sem guardar o IP em texto puro nessa tabela.</p>
+<h2>Hospedagem e infraestrutura</h2>
+<p>A interface é hospedada pelo GitHub Pages e o serviço de contas utiliza Cloudflare Workers e D1. Esses provedores podem processar registros técnicos necessários para entregar e proteger o serviço, conforme suas políticas próprias. O AdEarn não controla todos os registros internos dos provedores.</p>
+<h2>Recuperação e verificação de e-mail</h2>
+<p>A recuperação automática de senha e a verificação de endereço de e-mail ainda não estão disponíveis. Use um e-mail ao qual você tenha acesso e não reutilize senhas importantes. Não existe canal de suporte por e-mail publicado nesta versão.</p>
+<h2>Dados financeiros</h2>
+<p>O AdEarn não solicita nem armazena chave Pix, CPF, dados bancários ou documentos nesta versão. Não existem saldo real, anúncios remunerados, recompensas ou saques ativos.</p>
+<h2>Retenção e exclusão</h2>
+<p>Os dados básicos da conta permanecem no banco enquanto a conta existir. A sessão expira em até 14 dias e pode ser encerrada pelo botão Sair. A interface ainda não oferece autoexclusão de conta; não cadastre dados que não deseja manter nesta fase de testes.</p>
 <h2>Segurança e limites</h2>
-<p>Adotamos uma página estática sem campos de entrada ou integração financeira. Isso reduz a superfície de exposição, mas nenhum site ou serviço pode prometer risco zero de vazamento. Não publique informações pessoais ou credenciais.</p>
-<h2>Versão de testes</h2>
-<p>O AdEarn ainda não oferece anúncios remunerados ativos nem saques reais. Não há promessa de ganhos ou pagamentos nesta fase.</p>
+<p>São aplicadas medidas técnicas como hash de senha, tokens de sessão opacos, HTTPS, limites de tentativas e políticas de segurança do navegador. Nenhum serviço pode prometer risco zero de vazamento. Não compartilhe suas credenciais.</p>
+<h2>Menores de idade e pagamentos</h2>
+<p>Esta versão não realiza pagamentos. Qualquer futura funcionalidade financeira dependerá da análise dos termos dos parceiros, da legislação aplicável e, quando necessário, da participação de um responsável legal.</p>
 </main></body></html>
