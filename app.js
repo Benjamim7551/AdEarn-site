@@ -1,104 +1,45 @@
+const API = 'https://adearn-api.bbenjamim7551.workers.dev';
 const views = [...document.querySelectorAll('.view')];
-function showView(id) {
-  views.forEach(view => view.classList.toggle('active', view.id === id));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (id === 'preview') setPage('overview');
-}
-document.addEventListener('click', event => {
-  const viewButton = event.target.closest('[data-view]');
-  if (viewButton) {
-    event.preventDefault();
-    showView(viewButton.dataset.view);
-    return;
-  }
-  const pageButton = event.target.closest('[data-page]');
-  if (pageButton) setPage(pageButton.dataset.page);
-});
-const content = {
-  overview: ['Visão geral', 'Bem-vindo ao AdEarn', 'Este painel mostra como a plataforma poderá ser organizada. O login e os dados da conta ainda não estão disponíveis.', 'Estamos preparando sua experiência.'],
-  campaigns: ['Campanhas', 'Campanhas em preparação', 'Esta área será usada para apresentar campanhas de parceiros autorizados. Nenhum anúncio está ativo nesta versão.', 'As integrações serão anunciadas quando estiverem verificadas.'],
-  wallet: ['Carteira', 'Carteira indisponível', 'Não existe saldo financeiro nesta demonstração. Não envie chave Pix, CPF ou dados bancários.', 'A carteira só será ativada com backend seguro e pagamentos verificados.'],
-  history: ['Histórico', 'Sem movimentações', 'Não há transações reais nesta versão. O histórico futuro deverá mostrar apenas eventos confirmados pelo servidor.', 'Nenhuma movimentação foi registrada.'],
-  settings: ['Configurações', 'Configurações da conta', 'As opções de perfil, senha e segurança serão liberadas após a implementação do sistema de contas.', 'A conta ainda não está conectada.'],
-  referrals: ['Indicações', 'Indicações ainda não disponíveis', 'O programa de convites não está ativo. Não existem links de indicação nem comissões nesta versão.', 'O recurso só será anunciado após regras claras e validação.'],
-  notifications: ['Notificações', 'Nenhum aviso novo', 'As notificações da conta serão exibidas aqui quando o sistema estiver conectado.', 'Você está vendo uma prévia sem notificações reais.'],
-  support: ['Ajuda e suporte', 'Central de ajuda', 'O canal de suporte oficial será divulgado nesta página quando estiver pronto. Não envie senhas ou dados financeiros por mensagens.', 'Estamos preparando a central de atendimento.']
+const authForms = {login:document.getElementById('login-form'),register:document.getElementById('register-form'),reset:document.getElementById('reset-form')};
+const feedback = document.getElementById('auth-feedback');
+const getToken = () => sessionStorage.getItem('adearn_session');
+function showView(id){views.forEach(v=>v.classList.toggle('active',v.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='preview')setPage('overview')}
+const content={
+ overview:['Visão geral','Bem-vindo ao AdEarn','Sua conta está conectada. Esta plataforma ainda está em fase de construção e não possui campanhas remuneradas ou saldo.','Conta autenticada com segurança pelo servidor.'],
+ campaigns:['Campanhas','Campanhas indisponíveis','Nenhuma campanha remunerada foi ativada. Não há anúncios, tarefas ou recompensas disponíveis neste momento.','A área será ativada após a aprovação dos parceiros.'],
+ wallet:['Carteira','Carteira indisponível','Não existe saldo financeiro nesta versão. Não informe chave Pix, CPF ou dados bancários.','Nenhum valor foi creditado ou prometido.'],
+ history:['Histórico','Sem movimentações','Ainda não existem movimentações financeiras ou recompensas na plataforma.','Nenhuma transação registrada.'],
+ settings:['Configurações','Configurações da conta','Conta criada com e-mail e senha protegida por hash. Para alterar credenciais, aguarde os recursos oficiais.','Nunca compartilhe sua senha.'],
+ referrals:['Indicações','Indicações ainda não disponíveis','O programa de convites não está ativo. Não existem links ou comissões nesta versão.','O recurso será anunciado se aprovado.'],
+ notifications:['Notificações','Nenhum aviso novo','Avisos da plataforma serão exibidos aqui quando houver novidades.','Você está em dia.'],
+ support:['Ajuda e suporte','Central de ajuda','Não envie senhas, CPF ou dados bancários por mensagens. O canal oficial será divulgado nesta página.','Central em preparação.']
 };
-function setPage(key) {
-  const item = content[key];
-  if (!item) return;
-  document.querySelectorAll('.nav-item').forEach(button => {
-    const active = button.dataset.page === key;
-    button.classList.toggle('selected', active);
-    button.setAttribute('aria-current', active ? 'page' : 'false');
-  });
-  document.getElementById('dash-title').textContent = item[0];
-  document.getElementById('panel-title').textContent = item[1];
-  document.getElementById('panel-text').textContent = item[2];
-  document.getElementById('panel-foot').textContent = item[3];
-}
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', event => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (target && document.getElementById('home').classList.contains('active')) {
-      event.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
+function setPage(key){const item=content[key];if(!item)return;document.querySelectorAll('.nav-item').forEach(b=>{const active=b.dataset.page===key;b.classList.toggle('selected',active);b.setAttribute('aria-current',active?'page':'false')});document.getElementById('dash-title').textContent=item[0];document.getElementById('panel-title').textContent=item[1];document.getElementById('panel-text').textContent=item[2];document.getElementById('panel-foot').textContent=item[3]}
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-view]');if(v){e.preventDefault();showView(v.dataset.view);return}
+ const p=e.target.closest('[data-page]');if(p)setPage(p.dataset.page);
+ const t=e.target.closest('[data-auth-tab]');if(t)setAuthTab(t.dataset.authTab);
+ const toggle=e.target.closest('[data-toggle-password]');if(toggle){const input=document.getElementById(toggle.dataset.togglePassword),reveal=input.type==='password';input.type=reveal?'text':'password';toggle.textContent=reveal?'Ocultar':'Mostrar';toggle.setAttribute('aria-label',reveal?'Ocultar senha':'Mostrar senha')}
+ if(e.target.closest('#logout-button'))logout();
 });
-
-
-// Account screens — front-end prototype only; no credentials are transmitted or stored.
-const authForms = {
-  login: document.getElementById('login-form'),
-  register: document.getElementById('register-form'),
-  reset: document.getElementById('reset-form')
-};
-function setAuthTab(tab) {
-  if (!authForms[tab]) return;
-  Object.entries(authForms).forEach(([name, form]) => {
-    form.hidden = name !== tab;
-    form.classList.toggle('auth-form-active', name === tab);
-  });
-  document.querySelectorAll('[data-auth-tab]').forEach(button => {
-    const active = button.dataset.authTab === tab;
-    if (button.classList.contains('auth-tab')) {
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-selected', String(active));
-    }
-  });
-  const feedback = document.getElementById('auth-feedback');
-  feedback.textContent = 'Prévia visual: o cadastro e o login online ainda não estão conectados ao servidor. Não envie dados reais.';
-  feedback.classList.remove('success');
-}
-document.addEventListener('click', event => {
-  const tabButton = event.target.closest('[data-auth-tab]');
-  if (tabButton) setAuthTab(tabButton.dataset.authTab);
-  const toggle = event.target.closest('[data-toggle-password]');
-  if (toggle) {
-    const input = document.getElementById(toggle.dataset.togglePassword);
-    const reveal = input.type === 'password';
-    input.type = reveal ? 'text' : 'password';
-    toggle.textContent = reveal ? 'Ocultar' : 'Mostrar';
-    toggle.setAttribute('aria-label', reveal ? 'Ocultar senha' : 'Mostrar senha');
-  }
-});
-Object.entries(authForms).forEach(([kind, form]) => {
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const feedback = document.getElementById('auth-feedback');
-    if (!form.reportValidity()) return;
-    if (kind === 'register' && document.getElementById('register-password').value !== document.getElementById('register-confirm').value) {
-      feedback.textContent = 'As senhas não coincidem. Confira os campos e tente novamente.';
-      feedback.classList.remove('success');
-      return;
-    }
-    feedback.textContent = kind === 'login'
-      ? 'O visual de login está pronto, mas a autenticação ainda não foi conectada. Nenhum dado foi enviado ou salvo.'
-      : kind === 'register'
-      ? 'A tela de cadastro está pronta. A criação de contas só será ativada depois da implementação e dos testes do servidor seguro. Nenhum dado foi enviado ou salvo.'
-      : 'A recuperação de senha será ativada junto com o sistema de contas. Nenhum e-mail foi enviado.';
-    feedback.classList.remove('success');
-  });
-});
+function setAuthTab(tab){if(!authForms[tab])return;Object.entries(authForms).forEach(([name,form])=>form.hidden=name!==tab);document.querySelectorAll('.auth-tab').forEach(b=>{const active=b.dataset.authTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});feedback.textContent=tab==='reset'?'A recuperação automática por e-mail ainda não está disponível. Entre em contato pelo canal oficial quando ele for publicado.':'Use sua conta AdEarn. Seus dados são enviados diretamente ao servidor protegido.';feedback.classList.remove('success','error')}
+function message(text,type=''){feedback.textContent=text;feedback.classList.toggle('success',type==='success');feedback.classList.toggle('error',type==='error')}
+async function api(path,body,method='POST'){const headers={'Content-Type':'application/json'};if(getToken())headers.Authorization='Bearer '+getToken();const response=await fetch(API+path,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store'});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'Não foi possível concluir. Tente novamente.');return data}
+async function login(email,password){const data=await api('/api/login',{email,password});sessionStorage.setItem('adearn_session',data.token);enterDashboard(data.user)}
+function enterDashboard(user){document.getElementById('dash-title').textContent='Olá, '+user.username;document.getElementById('panel-title').textContent='Bem-vindo à sua conta';document.getElementById('panel-text').textContent='Seu cadastro foi criado e sua sessão está ativa. O AdEarn ainda não oferece campanhas remuneradas, carteira ou saques.';document.getElementById('panel-foot').textContent='Conta conectada: '+user.email;const note=document.querySelector('.side-note');note.innerHTML='SESSÃO ATIVA<br><b>'+escapeText(user.username)+'</b>';showView('preview');setPage('overview');document.getElementById('dash-title').textContent='Olá, '+user.username;document.getElementById('panel-title').textContent='Bem-vindo à sua conta';document.getElementById('panel-text').textContent='Seu cadastro foi criado e sua sessão está ativa. O AdEarn ainda não oferece campanhas remuneradas, carteira ou saques.';document.getElementById('panel-foot').textContent='Conta conectada: '+user.email;const heading=document.querySelector('.dash-heading');let out=document.getElementById('logout-button');if(!out){out=document.createElement('button');out.id='logout-button';out.className='btn btn-outline';out.textContent='Sair';heading.append(out)}}
+function escapeText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function logout(){try{await api('/api/logout',null)}catch{}sessionStorage.removeItem('adearn_session');const note=document.querySelector('.side-note');note.innerHTML='MODO DE ACESSO<br><b>Conta desconectada</b>';document.getElementById('logout-button')?.remove();showView('access');setAuthTab('login');message('Você saiu da sua conta.','success')}
+Object.entries(authForms).forEach(([kind,form])=>form.addEventListener('submit',async e=>{
+ e.preventDefault();if(!form.reportValidity())return;const submit=form.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Aguarde...';
+ try{
+  if(kind==='login'){await login(document.getElementById('login-email').value,document.getElementById('login-password').value);message('Login realizado.','success')}
+  else if(kind==='register'){
+   const username=document.getElementById('register-name').value.trim(),email=document.getElementById('register-email').value,password=document.getElementById('register-password').value,confirm=document.getElementById('register-confirm').value;
+   if(password!==confirm)throw new Error('As senhas não coincidem.');
+   await api('/api/register',{username,email,password});form.reset();setAuthTab('login');document.getElementById('login-email').value=email;message('Cadastro criado com sucesso! Agora entre com seu e-mail e senha.','success');
+  }else{throw new Error('A recuperação por e-mail ainda não está disponível. Não há envio de mensagem nesta versão.')}
+ }catch(err){message(err.message,'error')}finally{submit.disabled=false;submit.innerHTML=kind==='login'?'Entrar <span>→</span>':kind==='register'?'Criar conta <span>→</span>':'Continuar <span>→</span>'}
+}));
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{const target=document.querySelector(link.getAttribute('href'));if(target&&document.getElementById('home').classList.contains('active')){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}}));
+(async()=>{if(!getToken())return;try{const data=await api('/api/me',null,'GET');enterDashboard(data.user)}catch{sessionStorage.removeItem('adearn_session')}})();
 setAuthTab('login');
