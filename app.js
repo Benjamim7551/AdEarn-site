@@ -1,4 +1,4 @@
-const API = 'https://adearn-api.bbenjamim7551.workers.dev';
+const API = '';
 const views = [...document.querySelectorAll('.view')];
 const authForms = {login:document.getElementById('login-form'),register:document.getElementById('register-form'),reset:document.getElementById('reset-form')};
 const feedback = document.getElementById('auth-feedback');
@@ -22,7 +22,7 @@ document.addEventListener('click',e=>{
  const toggle=e.target.closest('[data-toggle-password]');if(toggle){const input=document.getElementById(toggle.dataset.togglePassword),reveal=input.type==='password';input.type=reveal?'text':'password';toggle.textContent=reveal?'Ocultar':'Mostrar';toggle.setAttribute('aria-label',reveal?'Ocultar senha':'Mostrar senha')}
  if(e.target.closest('#logout-button'))logout();
 });
-function setAuthTab(tab){if(!authForms[tab])return;Object.entries(authForms).forEach(([name,form])=>form.hidden=name!==tab);document.querySelectorAll('.auth-tab').forEach(b=>{const active=b.dataset.authTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});feedback.textContent=tab==='reset'?'A recuperação automática por e-mail ainda não está disponível. Entre em contato pelo canal oficial quando ele for publicado.':'Use sua conta AdEarn. Seus dados são enviados diretamente ao servidor protegido.';feedback.classList.remove('success','error')}
+function setAuthTab(tab){if(!authForms[tab])return;Object.entries(authForms).forEach(([name,form])=>form.hidden=name!==tab);document.querySelectorAll('.auth-tab').forEach(b=>{const active=b.dataset.authTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});feedback.textContent=tab==='reset'?'Informe o e-mail da conta. O envio de recuperação será habilitado assim que o domínio remetente for verificado.':'Use sua conta AdEarn. Seus dados são enviados diretamente ao servidor protegido.';feedback.classList.remove('success','error')}
 function message(text,type=''){feedback.textContent=text;feedback.classList.toggle('success',type==='success');feedback.classList.toggle('error',type==='error')}
 async function api(path,body,method='POST'){const headers={'Content-Type':'application/json'};if(getToken())headers.Authorization='Bearer '+getToken();const response=await fetch(API+path,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store'});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'Não foi possível concluir. Tente novamente.');return data}
 async function login(email,password){const data=await api('/api/login',{email,password});sessionStorage.setItem('adearn_session',data.token);enterDashboard(data.user)}
@@ -37,8 +37,8 @@ Object.entries(authForms).forEach(([kind,form])=>form.addEventListener('submit',
    const username=document.getElementById('register-name').value.trim(),email=document.getElementById('register-email').value,password=document.getElementById('register-password').value,confirm=document.getElementById('register-confirm').value;
    if(password!==confirm)throw new Error('As senhas não coincidem.');
    await api('/api/register',{username,email,password});form.reset();setAuthTab('login');document.getElementById('login-email').value=email;message('Cadastro criado com sucesso! Agora entre com seu e-mail e senha.','success');
-  }else{throw new Error('A recuperação por e-mail ainda não está disponível. Não há envio de mensagem nesta versão.')}
- }catch(err){message(err.message,'error')}finally{submit.disabled=false;submit.innerHTML=kind==='login'?'Entrar <span>→</span>':kind==='register'?'Criar conta <span>→</span>':'Continuar <span>→</span>'}
+  }else{await api('/api/password-reset/request',{email:document.getElementById('reset-email').value.trim().toLowerCase()});message('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.','success')}
+ }catch(err){message(err.message,'error')}finally{submit.disabled=false;submit.innerHTML=kind==='login'?'Entrar <span>→</span>':kind==='register'?'Criar conta <span>→</span>':'Enviar instruções <span>→</span>'}
 }));
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{const target=document.querySelector(link.getAttribute('href'));if(target&&document.getElementById('home').classList.contains('active')){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}}));
 (async()=>{if(!getToken())return;try{const data=await api('/api/me',null,'GET');enterDashboard(data.user)}catch{sessionStorage.removeItem('adearn_session')}})();
