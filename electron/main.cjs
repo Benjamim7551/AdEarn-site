@@ -1,6 +1,6 @@
 const { app, BrowserWindow, shell } = require("electron");
 
-const SITE_URL = "https://adearn-site.bbenjamim7551.workers.dev/";
+const SITE_URL = "https://adearn-site.bbenjamim7551.workers.dev/?desktop=1";
 
 function createWindow() {
   const win = new BrowserWindow({
