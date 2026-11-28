@@ -1,6 +1,6 @@
 const API = '';
 const desktopMode = new URLSearchParams(location.search).get('desktop') === '1';
-if (desktopMode) { document.body.classList.add('desktop-mode'); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='access')); }
+if (desktopMode) { document.body.classList.add('desktop-mode'); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='desktop-login')); }
 const views = [...document.querySelectorAll('.view')];
 const authForms = {login:document.getElementById('login-form'),register:document.getElementById('register-form'),reset:document.getElementById('reset-form')};
 const feedback = document.getElementById('auth-feedback');
@@ -30,7 +30,7 @@ async function api(path,body,method='POST'){const headers={'Content-Type':'appli
 async function login(email,password){const data=await api('/api/login',{email,password});sessionStorage.setItem('adearn_session',data.token);enterDashboard(data.user)}
 function enterDashboard(user){document.getElementById('dash-title').textContent='Olá, '+user.username;document.getElementById('panel-title').textContent='Bem-vindo à sua conta';document.getElementById('panel-text').textContent='Seu cadastro foi criado e sua sessão está ativa. O AdEarn ainda não oferece campanhas remuneradas, carteira ou saques.';document.getElementById('panel-foot').textContent='Conta conectada: '+user.email;const note=document.querySelector('.side-note');note.innerHTML='SESSÃO ATIVA<br><b>'+escapeText(user.username)+'</b>';showView('preview');setPage('overview');document.getElementById('dash-title').textContent='Olá, '+user.username;document.getElementById('panel-title').textContent='Bem-vindo à sua conta';document.getElementById('panel-text').textContent='Seu cadastro foi criado e sua sessão está ativa. O AdEarn ainda não oferece campanhas remuneradas, carteira ou saques.';document.getElementById('panel-foot').textContent='Conta conectada: '+user.email;const heading=document.querySelector('.dash-heading');let out=document.getElementById('logout-button');if(!out){out=document.createElement('button');out.id='logout-button';out.className='btn btn-outline';out.textContent='Sair';heading.append(out)}}
 function escapeText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function logout(){try{await api('/api/logout',null)}catch{}sessionStorage.removeItem('adearn_session');const note=document.querySelector('.side-note');note.innerHTML='MODO DE ACESSO<br><b>Conta desconectada</b>';document.getElementById('logout-button')?.remove();showView('access');setAuthTab('login');message('Você saiu da sua conta.','success')}
+async function logout(){try{await api('/api/logout',null)}catch{}sessionStorage.removeItem('adearn_session');const note=document.querySelector('.side-note');note.innerHTML='MODO DE ACESSO<br><b>Conta desconectada</b>';document.getElementById('logout-button')?.remove();showView(desktopMode?'desktop-login':'access');setAuthTab('login');message('Você saiu da sua conta.','success')}
 Object.entries(authForms).forEach(([kind,form])=>form.addEventListener('submit',async e=>{
  e.preventDefault();if(!form.reportValidity())return;const submit=form.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Aguarde...';
  try{
