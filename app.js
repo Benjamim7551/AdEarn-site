@@ -37,7 +37,7 @@ Object.entries(authForms).forEach(([kind,form])=>form.addEventListener('submit',
    const username=document.getElementById('register-name').value.trim(),email=document.getElementById('register-email').value,password=document.getElementById('register-password').value,confirm=document.getElementById('register-confirm').value;
    if(password!==confirm)throw new Error('As senhas não coincidem.');
    await api('/api/register',{username,email,password});form.reset();setAuthTab('login');document.getElementById('login-email').value=email;message('Cadastro criado com sucesso! Agora entre com seu e-mail e senha.','success');
-  }else{await api('/api/password-reset/request',{email:document.getElementById('reset-email').value.trim().toLowerCase()});message('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.','success')}
+  }else{throw new Error('O envio ainda não foi ativado: falta configurar e verificar o domínio de e-mail do AdEarn.');}
  }catch(err){message(err.message,'error')}finally{submit.disabled=false;submit.innerHTML=kind==='login'?'Entrar <span>→</span>':kind==='register'?'Criar conta <span>→</span>':'Enviar instruções <span>→</span>'}
 }));
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{const target=document.querySelector(link.getAttribute('href'));if(target&&document.getElementById('home').classList.contains('active')){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}}));
